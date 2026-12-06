@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Encrypted Inventory · testnet</title>
+  <link rel="icon" href="data:," />
+  <script type="module" crossorigin src="./assets/index-BUESV6dW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DxNJdcHl.css">
+</head>
+<body>
+  <header>
+    <h1>Encrypted Inventory <span class="badge">TESTNET</span></h1>
+    <p class="sub">Your store and items are encrypted to your own Dash identity before they are written to Dash Platform. Only your keys can read them.</p>
+    <div id="contractLine" class="mono small"></div>
+    <div id="sdkStatus" class="small muted">Loading Dash SDK…</div>
+  </header>
+  <main>
+    <section id="signin" class="card">
+      <h2>1. Sign in</h2>
+      <div class="tabs"><button data-tab="ac" class="tab on">DashPay (App Connect)</button><button data-tab="wif" class="tab">Paste keys</button></div>
+      <div id="tab-ac" class="tabpane">
+        <p>Scan with DashPay on testnet (or tap the link on the phone that has DashPay). DashPay will ask to give this page a signing key for this contract only, plus an encryption key pair for it.</p>
+        <label>Identity id (optional, recommended) <input id="acHint" placeholder="your identity id" autocomplete="off" /></label>
+        <button id="acStart" class="primary">Create login request</button>
+        <div id="acBox" hidden>
+          <img id="acQr" alt="App Connect QR code" width="260" height="260" />
+          <div class="row"><a id="acLink" class="button">Open in DashPay</a><a id="acLinkOld" class="button ghost">Older DashPay (dash-key:)</a><button id="acCopy" class="ghost">Copy link</button></div>
+          <div id="acStatus" class="small"></div>
+          <div id="acCandidates"></div>
+        </div>
+      </div>
+      <div id="tab-wif" class="tabpane" hidden>
+        <p class="warn">For testing. Keys stay in this browser tab and are only used to sign and decrypt locally.</p>
+        <label>Identity id <input id="wIdentity" autocomplete="off" /></label>
+        <label>Signing key WIF (AUTHENTICATION, HIGH or CRITICAL) <input id="wAuth" type="password" autocomplete="off" /></label>
+        <label>ENCRYPTION key WIF (bound to this contract) <input id="wEnc" type="password" autocomplete="off" /></label>
+        <label>DECRYPTION key WIF (bound to this contract) <input id="wDec" type="password" autocomplete="off" /></label>
+        <button id="wGo" class="primary">Use these keys</button>
+        <details>
+          <summary>No encryption keys for this contract yet?</summary>
+          <p>Paste your identity's MASTER key WIF to add a new ENCRYPTION + DECRYPTION pair bound to this contract (one identity update, a small fee). Save the two new WIFs it shows; the Dash Market app needs the DECRYPTION one to read your items.</p>
+          <label>MASTER key WIF <input id="wMaster" type="password" autocomplete="off" /></label>
+          <button id="wRegister">Add encryption keys</button>
+          <pre id="wNewKeys" class="mono small" hidden></pre>
+        </details>
+      </div>
+      <label class="inline"><input type="checkbox" id="remember" /> Remember keys on this device (otherwise they are forgotten when the tab closes)</label>
+      <div id="sessionBox" class="small"></div>
+    </section>
+
+    <section id="storeSec" class="card" hidden>
+      <h2>2. Store</h2>
+      <div id="storeView"></div>
+      <form id="storeForm">
+        <label>Store name <input name="name" required maxlength="100" /></label>
+        <label>Description <textarea name="description" rows="2" maxlength="1000"></textarea></label>
+        <div class="row">
+          <label>Currency <input name="currency" value="USD" maxlength="5" size="6" /></label>
+          <label>Status <select name="status"><option>active</option><option>paused</option><option>closed</option></select></label>
+          <label>Contact (optional) <input name="contact" maxlength="200" /></label>
+        </div>
+        <button class="primary" id="storeSave">Create store</button>
+      </form>
+    </section>
+
+    <section id="importSec" class="card" hidden>
+      <h2>3. Import items from CSV</h2>
+      <p class="small">Columns: <b>Item Name</b>, <b>Price</b>, Quantity, SKU, Item SKU, Group, Option1–5 Name/Value or Variant, Currency, Category, Tags, Weight, Description, Status, Image1… <a href="#" id="tplLink">Download a template</a>.</p>
+      <input type="file" id="csvFile" accept=".csv,text/csv" />
+      <div id="csvMsgs"></div>
+      <div id="preview"></div>
+      <div class="row"><button id="uploadBtn" class="primary" hidden>Encrypt and upload</button><button id="pauseBtn" hidden>Pause</button></div>
+      <div id="uploadStatus" class="small"></div>
+    </section>
+
+    <section id="itemsSec" class="card" hidden>
+      <h2>4. Items <button id="refreshItems" class="ghost small">Refresh</button></h2>
+      <div id="items"></div>
+    </section>
+  </main>
+  <footer class="small muted">MIT · Talks to Dash Platform testnet directly from your browser. Nothing here is sent to any other server.</footer>
+</body>
+</html>
